@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website ពេញទំព័រ</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; scroll-behavior: smooth; }
+
+    /* Header / Menu */
+    header {
+      background:#333;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+    nav {
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      padding:15px;
+    }
+    nav a {
+      color:white;
+      margin:0 15px;
+      text-decoration:none;
+      font-weight:bold;
+      padding:5px 10px;
+    }
+    nav a.active { background:yellow; color:black; border-radius:5px; }
+    nav a:hover { text-decoration:underline; }
+
+    /* Sections */
+    section {
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:50px 20px;
+      text-align:center;
+    }
+    #home { background:#f0f8ff; }
+    #about { background:#ffe4e1; }
+    #services { background:#e6e6fa; }
+    #contact { background:#fafad2; }
+
+    h1 { font-size:3rem; margin-bottom:20px; }
+    p { font-size:1.2rem; max-width:600px; }
+
+    /* Buttons */
+    button {
+      padding:12px 25px;
+      font-size:16px;
+      cursor:pointer;
+      background:green;
+      color:white;
+      border:none;
+      border-radius:5px;
+      margin-top:20px;
+    }
+    button:hover { background:darkgreen; }
+
+    /* Slider */
+    .slider { position:relative; max-width:600px; margin:50px auto; }
+    .slides { display:none; width:100%; border-radius:10px; position:relative; }
+    .caption {
+      position:absolute;
+      bottom:15px;
+      left:50%;
+      transform:translateX(-50%);
+      background:rgba(0,0,0,0.5);
+      color:white;
+      padding:5px 10px;
+      border-radius:5px;
+    }
+    .prev, .next {
+      cursor:pointer;
+      position:absolute;
+      top:50%;
+      margin-top:-20px;
+      padding:10px;
+      color:white;
+      background:rgba(0,0,0,0.5);
+      border:none;
+      border-radius:5px;
+      font-size:18px;
+    }
+    .prev { left:10px; }
+    .next { right:10px; }
+
+    .dots { text-align:center; margin-top:10px; }
+    .dot {
+      cursor:pointer;
+      height:15px; width:15px;
+      margin:0 5px;
+      background:#bbb;
+      border-radius:50%;
+      display:inline-block;
+    }
+    .dot.active { background:#717171; }
+
+    /* Footer */
+    footer { background:#333; color:white; text-align:center; padding:20px; }
+
+    /* Responsive */
+    @media(max-width:650px){
+      .slider { max-width:90%; }
+      .prev,.next { font-size:14px; padding:8px; }
+      h1 { font-size:2rem; }
+      p { font-size:1rem; }
+      button { padding:10px 20px; font-size:14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Home Section + Slider -->
+  <section id="home">
+    <h1>សូមស្វាគមន៍!</h1>
+    <p>Website ពេញទំព័រដំបូងរបស់អ្នក</p>
+
+    <div class="slider">
+      <div class="slides">
+        <img src="https://via.placeholder.com/600x300/ff7f7f/333333?text=Slide+1" style="width:100%">
+        <div class="caption">Slide 1 Caption</div>
+      </div>
+      <div class="slides">
+        <img src="https://via.placeholder.com/600x300/7fbfff/333333?text=Slide+2" style="width:100%">
+        <div class="caption">Slide 2 Caption</div>
+      </div>
+      <div class="slides">
+        <img src="https://via.placeholder.com/600x300/7fff7f/333333?text=Slide+3" style="width:100%">
+        <div class="caption">Slide 3 Caption</div>
+      </div>
+
+      <button class="prev" onclick="changeSlide(-1)">❮</button>
+      <button class="next" onclick="changeSlide(1)">❯</button>
+
+      <div class="dots">
+        <span class="dot" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h1>អំពីយើង</h1>
+    <p>ព័ត៌មានអំពី project ឬ company របស់អ្នក</p>
+    <button onclick="alert('អ្នកនៅ About 🎉')">ចុចខ្ញុំ</button>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h1>សេវាកម្ម</h1>
+    <p>បង្ហាញសេវាកម្មដែលអ្នកផ្តល់</p>
+    <button onclick="alert('អ្នកនៅ Services 🎉')">ចុចខ្ញុំ</button>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h1>ទំនាក់ទំនង</h1>
+    <p>ដាក់អាសយដ្ឋាន, email, លេខទូរស័ព្ទ</p>
+    <button onclick="alert('អ្នកនៅ Contact 🎉')">ចុចខ្ញុំ</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Website របស់អ្នក. គ្រប់សិទ្ធិរក្សាទុក.
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    const slides = document.getElementsByClassName("slides");
+    const dots = document.getElementsByClassName("dot");
+    let slideIndex = 0;
+
+    function showSlide(n){
+      if(n>=slides.length) slideIndex=0;
+      if(n<0) slideIndex=slides.length-1;
+      for(let i=0;i<slides.length;i++){
+        slides[i].style.display="none";
+        dots[i].classList.remove("active");
+      }
+      slides[slideIndex].style.display="block";
+      dots[slideIndex].classList.add("active");
+    }
+
+    function changeSlide(n){
+      slideIndex+=n;
+      showSlide(slideIndex);
+    }
+
+    function currentSlide(n){
+      slideIndex=n;
+      showSlide(slideIndex);
+    }
+
+    function autoSlide(){
+      slideIndex++;
+      showSlide(slideIndex);
+      setTimeout(autoSlide,3000);
+    }
+
+    // Smooth scroll menu highlight
+    const sections = document.querySelectorAll("section");
+    const navLinks = document.querySelectorAll("nav a");
+    window.addEventListener("scroll", () => {
+      let current = "";
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 70;
+        if(pageYOffset >= sectionTop) current = section.getAttribute("id");
+      });
+      navLinks.forEach(link => {
+        link.classList.remove("active");
+        if(link.getAttribute("href") === "#"+current) link.classList.add("active");
+      });
+    });
+
+    // Initialize
+    showSlide(slideIndex);
+    autoSlide();
+  </script>
+
+</body>
+</html>
